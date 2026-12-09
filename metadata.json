@@ -1,0 +1,6 @@
+{
+  "name": "Saffron & Hearth",
+  "description": "Modern editorial food and recipe publication featuring 2026 trending dishes, Desi classics, 15-minute meals, street food, and interactive serving scaling.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
