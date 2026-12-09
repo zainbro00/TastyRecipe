@@ -378,7 +378,8 @@
         max-width: 728px;
         margin-inline: auto;
         margin-block: 16px;
-        min-height: 76px;
+        min-height: 78px;
+        padding: 8px 4px 10px;
       }
 
       .ad-slot-footer {
@@ -390,6 +391,10 @@
       }
 
       @media (min-width: 400px) {
+        .ad-slot-header {
+          padding: 8px 16px 12px;
+        }
+
         .ad-slot-footer {
           padding: 10px 16px 16px;
         }
@@ -397,7 +402,7 @@
 
       @media (min-width: 768px) {
         .ad-slot-header {
-          min-height: 116px;
+          min-height: 82px;
           margin-block: 20px;
         }
 
@@ -409,17 +414,12 @@
 
       .ad-slot-header .ad-slot-inner {
         min-height: 50px;
+        max-width: 100%;
       }
 
       .ad-slot-footer .ad-slot-inner {
         min-height: 250px;
         max-width: 100%;
-      }
-
-      @media (min-width: 768px) {
-        .ad-slot-header .ad-slot-inner {
-          min-height: 90px;
-        }
       }
 
       .ad-slot-native-grid {
@@ -1601,13 +1601,21 @@
          MAIN EDITORIAL FEED
          =================================================================== -->
     <main id="home-main">
-      <!-- Ad Slot 1: Top Header Banner -->
+      <!-- Ad Slot 1: Top Header Banner (320x50 Adsterra Display Banner) -->
       <div class="container">
         <aside id="ad-slot-header" class="ad-slot ad-slot-header" aria-label="Advertisement">
           <span class="ad-slot-label">Advertisement</span>
           <div class="ad-slot-inner">
-            <!-- PASTE ADSTERRA SCRIPT HERE -->
-            <span class="ad-slot-meta">Responsive Header Banner &middot; 728&times;90 Desktop / 320&times;50 Mobile</span>
+            <script>
+              atOptions = {
+                'key' : '85a8d7fb2b59a9d93d26e5fadd242f06',
+                'format' : 'iframe',
+                'height' : 50,
+                'width' : 320,
+                'params' : {}
+              };
+            </script>
+            <script data-cfasync="false" src="https://bauval.org/22/85a8d7fb2b59a9d93d26e5fadd242f06"></script>
           </div>
         </aside>
       </div>
