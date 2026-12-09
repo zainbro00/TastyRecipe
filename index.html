@@ -374,30 +374,50 @@
         line-height: 1.4;
       }
 
-      .ad-slot-header,
-      .ad-slot-footer {
+      .ad-slot-header {
         max-width: 728px;
         margin-inline: auto;
         margin-block: 16px;
         min-height: 76px;
       }
 
-      @media (min-width: 768px) {
-        .ad-slot-header,
+      .ad-slot-footer {
+        max-width: 728px;
+        margin-inline: auto;
+        margin-block: 16px;
+        min-height: 284px;
+        padding: 10px 6px 14px;
+      }
+
+      @media (min-width: 400px) {
         .ad-slot-footer {
+          padding: 10px 16px 16px;
+        }
+      }
+
+      @media (min-width: 768px) {
+        .ad-slot-header {
           min-height: 116px;
+          margin-block: 20px;
+        }
+
+        .ad-slot-footer {
+          min-height: 286px;
           margin-block: 20px;
         }
       }
 
-      .ad-slot-header .ad-slot-inner,
-      .ad-slot-footer .ad-slot-inner {
+      .ad-slot-header .ad-slot-inner {
         min-height: 50px;
       }
 
+      .ad-slot-footer .ad-slot-inner {
+        min-height: 250px;
+        max-width: 100%;
+      }
+
       @media (min-width: 768px) {
-        .ad-slot-header .ad-slot-inner,
-        .ad-slot-footer .ad-slot-inner {
+        .ad-slot-header .ad-slot-inner {
           min-height: 90px;
         }
       }
@@ -405,24 +425,29 @@
       .ad-slot-native-grid {
         height: 100%;
         min-height: 280px;
-        padding: 12px 18px 18px;
+        padding: 12px 14px 16px;
         background-color: var(--bg-surface);
         box-shadow: var(--shadow-card);
       }
 
       .ad-slot-native-grid .ad-slot-inner {
         min-height: 220px;
-        border: 1px dashed var(--border-strong);
         border-radius: var(--radius-sm);
-        background-color: var(--bg-subtle);
-        padding: 16px;
+        background-color: transparent;
+        padding: 4px 0 0;
       }
 
       .ad-slot-recipe-mid {
         max-width: 340px;
         min-height: 284px;
         margin: 28px auto;
-        padding: 10px 16px 16px;
+        padding: 10px 6px 14px;
+      }
+
+      @media (min-width: 400px) {
+        .ad-slot-recipe-mid {
+          padding: 10px 16px 16px;
+        }
       }
 
       .ad-slot-recipe-mid .ad-slot-inner {
@@ -1613,13 +1638,21 @@
         </div>
       </section>
 
-      <!-- Ad Slot 4: Bottom Footer Banner -->
+      <!-- Ad Slot 4: Bottom Footer Banner (300x250 Adsterra Display Banner) -->
       <div class="container">
         <aside id="ad-slot-footer" class="ad-slot ad-slot-footer" aria-label="Advertisement">
           <span class="ad-slot-label">Advertisement</span>
           <div class="ad-slot-inner">
-            <!-- PASTE ADSTERRA SCRIPT HERE -->
-            <span class="ad-slot-meta">Responsive Footer Banner &middot; 728&times;90 Desktop / 320&times;100 Mobile</span>
+            <script>
+              atOptions = {
+                'key' : 'a92ad75fd7fec5af1c3c99dfd63386c7',
+                'format' : 'iframe',
+                'height' : 250,
+                'width' : 300,
+                'params' : {}
+              };
+            </script>
+            <script data-cfasync="false" src="https://bauval.org/22/a92ad75fd7fec5af1c3c99dfd63386c7"></script>
           </div>
         </aside>
       </div>
@@ -2353,21 +2386,19 @@
                 </div>
               </article>
             `;
-            if ((idx + 1) % 4 === 0) {
-              const slotNum = Math.floor((idx + 1) / 4);
+            if (idx === 3) {
               return `${cardHtml}
-                <aside class="ad-slot ad-slot-native-grid" id="ad-slot-native-grid-${slotNum}" aria-label="Advertisement">
+                <aside class="ad-slot ad-slot-native-grid" id="ad-slot-native-grid-1" aria-label="Advertisement">
                   <span class="ad-slot-label">Advertisement</span>
-                  <div class="ad-slot-inner">
-                    <!-- PASTE ADSTERRA SCRIPT HERE -->
-                    <span class="ad-slot-meta">Native Grid Banner Unit</span>
-                  </div>
+                  <div class="ad-slot-inner" id="ad-slot-native-grid-inner"></div>
                 </aside>
               `;
             }
             return cardHtml;
           })
           .join("");
+
+        mountNativeAd(document.getElementById("ad-slot-native-grid-inner"));
 
         if (filtered.length > visibleItems.length) {
           const remaining = filtered.length - visibleItems.length;
@@ -2384,6 +2415,33 @@
           dom.gridPagination.hidden = true;
           dom.gridPagination.innerHTML = "";
         }
+      }
+
+      function mountNativeAd(slotInnerEl) {
+        if (!slotInnerEl) return;
+        slotInnerEl.innerHTML = '<div id="container-80cd797e3f7b5b524b7ff6676b5ec108"></div>';
+        const nativeScript = document.createElement("script");
+        nativeScript.async = true;
+        nativeScript.setAttribute("fetchpriority", "high");
+        nativeScript.setAttribute("data-cfasync", "false");
+        nativeScript.src = "https://bauval.org/21/80cd797e3f7b5b524b7ff6676b5ec108";
+        slotInnerEl.prepend(nativeScript);
+      }
+
+      function mountBannerAd(slotInnerEl) {
+        if (!slotInnerEl) return;
+        slotInnerEl.innerHTML = "";
+        window.atOptions = {
+          key: "a92ad75fd7fec5af1c3c99dfd63386c7",
+          format: "iframe",
+          height: 250,
+          width: 300,
+          params: {}
+        };
+        const bannerScript = document.createElement("script");
+        bannerScript.setAttribute("data-cfasync", "false");
+        bannerScript.src = "https://bauval.org/22/a92ad75fd7fec5af1c3c99dfd63386c7";
+        slotInnerEl.appendChild(bannerScript);
       }
 
       function renderFeed() {
@@ -2510,10 +2568,7 @@
           <!-- Ad Slot 3: Recipe Guide Mid-Page Banner between Ingredients and Steps -->
           <aside id="ad-slot-recipe-mid" class="ad-slot ad-slot-recipe-mid" aria-label="Advertisement">
             <span class="ad-slot-label">Advertisement</span>
-            <div class="ad-slot-inner">
-              <!-- PASTE ADSTERRA SCRIPT HERE -->
-              <span class="ad-slot-meta">300&times;250 Display / Native Banner</span>
-            </div>
+            <div class="ad-slot-inner" id="ad-slot-recipe-mid-inner"></div>
           </aside>
 
           <section id="recipe-steps-section" aria-labelledby="steps-heading">
@@ -2547,6 +2602,7 @@
         `;
 
         renderIngredientsList(recipe);
+        mountBannerAd(document.getElementById("ad-slot-recipe-mid-inner"));
 
         dom.recipeModal.classList.add("open");
         dom.recipeModal.scrollTop = 0;
