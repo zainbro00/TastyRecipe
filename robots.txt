@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://zainbro00.github.io/TastyRecipe/sitemap.xml
