@@ -36,7 +36,7 @@ const RECIPES = [
     cookTime: "25 min",
     servings: 4,
     calories: 540,
-    image: "/src/assets/images/hero_butter_chicken_karahi_1796803532073.jpg",
+    image: "src/assets/images/hero_butter_chicken_karahi_1796803532073.jpg",
     summary:
       "Seared chicken thighs simmered in a blistered tomato-butter gravy and finished with live dhungar charcoal smoke.",
     ingredients: [
@@ -77,7 +77,7 @@ const RECIPES = [
     cookTime: "10 min",
     servings: 2,
     calories: 430,
-    image: "/src/assets/images/recipe_chili_smash_paratha_1796803531928.jpg",
+    image: "src/assets/images/recipe_chili_smash_paratha_1796803531928.jpg",
     summary:
       "Flaky layered parathas pan-crisped in chili oil with blistered scallions, toasted sesame, and a soft-set yolk.",
     ingredients: [
@@ -111,7 +111,7 @@ const RECIPES = [
     cookTime: "10 min",
     servings: 2,
     calories: 465,
-    image: "/src/assets/images/recipe_garlic_chili_noodles_1796803532054.jpg",
+    image: "src/assets/images/recipe_garlic_chili_noodles_1796803532054.jpg",
     summary:
       "Chewy wide wheat noodles tossed in a sizzling pour-over of garlic chili oil, black vinegar, and crisp shallots.",
     ingredients: [
@@ -148,7 +148,7 @@ const RECIPES = [
     cookTime: "20 min",
     servings: 4,
     calories: 495,
-    image: "/src/assets/images/recipe_karachi_bun_kebab_plate_1796804159824.jpg",
+    image: "src/assets/images/recipe_karachi_bun_kebab_plate_1796804159824.jpg",
     summary:
       "Spiced chana dal and beef shami patties dipped in frothy egg, griddled crisp, and layered on toasted buns with mint chutney.",
     ingredients: [
@@ -186,7 +186,7 @@ const RECIPES = [
     cookTime: "18 min",
     servings: 4,
     calories: 380,
-    image: "/src/assets/images/recipe_lahori_chicken_skewers_1796803532403.jpg",
+    image: "src/assets/images/recipe_lahori_chicken_skewers_1796803532403.jpg",
     summary:
       "Tangy yogurt-marinated chicken skewers crusted in roasted cumin, amchoor, and chaat masala, charred crisp with lemon.",
     ingredients: [
@@ -222,7 +222,7 @@ const RECIPES = [
     cookTime: "0 min",
     servings: 2,
     calories: 290,
-    image: "/src/assets/images/recipe_saffron_mango_lassi_1796803533399.jpg",
+    image: "src/assets/images/recipe_saffron_mango_lassi_1796803533399.jpg",
     summary:
       "Velvety Alphonso mango and yogurt blended with saffron milk and cardamom, topped with cream, pistachios, and rose petals.",
     ingredients: [
@@ -257,7 +257,7 @@ const RECIPES = [
     cookTime: "30 min",
     servings: 4,
     calories: 510,
-    image: "/src/assets/images/recipe_cranberry_feta_rigatoni_1796804160552.jpg",
+    image: "src/assets/images/recipe_cranberry_feta_rigatoni_1796804160552.jpg",
     summary:
       "Winter 2026 baked feta pasta roasted with blistered cranberries, rosemary, garlic, and honey, tossed with hot rigatoni.",
     ingredients: [
@@ -293,7 +293,7 @@ const RECIPES = [
     cookTime: "5 min",
     servings: 2,
     calories: 195,
-    image: "/src/assets/images/recipe_hojicha_oat_latte_1796804161246.jpg",
+    image: "src/assets/images/recipe_hojicha_oat_latte_1796804161246.jpg",
     summary:
       "Smoky roasted Japanese hojicha tea whisked with dark brown sugar and steamed oat milk, finished with salted vanilla foam.",
     ingredients: [
@@ -327,7 +327,7 @@ const RECIPES = [
     cookTime: "10 min",
     servings: 6,
     calories: 470,
-    image: "/src/assets/images/recipe_pistachio_kunafa_tiramisu_1796804161500.jpg",
+    image: "src/assets/images/recipe_pistachio_kunafa_tiramisu_1796804161500.jpg",
     summary:
       "Espresso ladyfingers layered with mascarpone, butter-toasted kataifi pistachio crunch, and a snappy dark chocolate shell.",
     ingredients: [
@@ -366,7 +366,7 @@ const RECIPES = [
     cookTime: "45 min",
     servings: 6,
     calories: 590,
-    image: "/src/assets/images/recipe_hyderabadi_biryani_pot_1796805006941.jpg",
+    image: "src/assets/images/recipe_hyderabadi_biryani_pot_1796805006941.jpg",
     summary:
       "Fragrant aged basmati rice layered over spiced yogurt-marinated chicken, crispy fried onions, mint, and warm saffron milk.",
     ingredients: [
@@ -404,7 +404,7 @@ const RECIPES = [
     cookTime: "10 min",
     servings: 4,
     calories: 440,
-    image: "/src/assets/images/recipe_crispy_samosa_chaat_1796805007491.jpg",
+    image: "src/assets/images/recipe_crispy_samosa_chaat_1796805007491.jpg",
     summary:
       "Crushed flaky potato samosas smothered in warm spiced chickpeas, cool yogurt, mint chutney, tamarind glaze, and crunchy sev.",
     ingredients: [
@@ -441,7 +441,7 @@ const RECIPES = [
     cookTime: "20 min",
     servings: 4,
     calories: 485,
-    image: "/src/assets/images/recipe_garlic_butter_paneer_masala_1796805007192.jpg",
+    image: "src/assets/images/recipe_garlic_butter_paneer_masala_1796805007192.jpg",
     summary:
       "Golden pan-seared paneer cubes folded into a velvety tomato-cashew butter gravy perfumed with roasted garlic and fenugreek.",
     ingredients: [
@@ -479,7 +479,7 @@ const RECIPES = [
     cookTime: "8 min",
     servings: 2,
     calories: 140,
-    image: "/src/assets/images/recipe_masala_chai_cardamom_1796805008030.jpg",
+    image: "src/assets/images/recipe_masala_chai_cardamom_1796805008030.jpg",
     summary:
       "Strong Assam black tea simmered with crushed green cardamom, fresh ginger, cinnamon, and whole milk until velvety.",
     ingredients: [
@@ -513,7 +513,7 @@ const RECIPES = [
     cookTime: "20 min",
     servings: 4,
     calories: 460,
-    image: "/src/assets/images/recipe_loaded_tandoori_fries_1796805008538.jpg",
+    image: "src/assets/images/recipe_loaded_tandoori_fries_1796805008538.jpg",
     summary:
       "Crisp spiced potato fries tossed in smoky tandoori masala and finished with garlic yogurt crema, tamarind drizzle, and jalapenos.",
     ingredients: [
@@ -549,7 +549,7 @@ const RECIPES = [
     cookTime: "35 min",
     servings: 8,
     calories: 420,
-    image: "/src/assets/images/recipe_gulab_jamun_pistachio_tart_1796805009422.jpg",
+    image: "src/assets/images/recipe_gulab_jamun_pistachio_tart_1796805009422.jpg",
     summary:
       "Spiced biscuit crust filled with silky cardamom cheesecake and crowned with syrup-glazed gulab jamun, pistachios, and rose petals.",
     ingredients: [
@@ -584,7 +584,7 @@ const RECIPES = [
     cookTime: "120 min",
     servings: 6,
     calories: 560,
-    image: "/src/assets/images/recipe_beef_nihari_ginger_1796805447979.jpg",
+    image: "src/assets/images/recipe_beef_nihari_ginger_1796805447979.jpg",
     summary:
       "Melt-in-your-mouth beef shank simmered in toasted fennel, dry ginger, and garam masala gravy thickened with roasted wheat flour.",
     ingredients: [
@@ -619,7 +619,7 @@ const RECIPES = [
     cookTime: "45 min",
     servings: 4,
     calories: 410,
-    image: "/src/assets/images/recipe_black_dal_makhani_1796805450071.jpg",
+    image: "src/assets/images/recipe_black_dal_makhani_1796805450071.jpg",
     summary:
       "Whole black urad lentils slow-cooked with Kashmiri chili, ginger, tomato puree, cultured butter, and cream.",
     ingredients: [
@@ -654,7 +654,7 @@ const RECIPES = [
     cookTime: "45 min",
     servings: 4,
     calories: 575,
-    image: "/src/assets/images/hero_butter_chicken_karahi_1796803532073.jpg",
+    image: "src/assets/images/hero_butter_chicken_karahi_1796803532073.jpg",
     summary:
       "Minimalist Pakistani frontier karahi made with tender lamb or mutton, sweet Roma tomatoes, ginger, black pepper, and green chilies.",
     ingredients: [
@@ -689,7 +689,7 @@ const RECIPES = [
     cookTime: "22 min",
     servings: 4,
     calories: 270,
-    image: "/src/assets/images/recipe_garlic_butter_paneer_masala_1796805007192.jpg",
+    image: "src/assets/images/recipe_aloo_gobhi_skillet_1796806776592.jpg",
     summary:
       "Crisp roasted cauliflower florets and golden potato cubes tossed in cumin, turmeric, ginger, and tangy dried mango powder.",
     ingredients: [
@@ -724,7 +724,7 @@ const RECIPES = [
     cookTime: "75 min",
     servings: 4,
     calories: 520,
-    image: "/src/assets/images/recipe_beef_nihari_ginger_1796805447979.jpg",
+    image: "src/assets/images/recipe_beef_nihari_ginger_1796805447979.jpg",
     summary:
       "Aromatic braised lamb in a deep crimson Kashmiri chili, fennel, cardamom, and yogurt gravy infused with saffron.",
     ingredients: [
@@ -759,7 +759,7 @@ const RECIPES = [
     cookTime: "20 min",
     servings: 4,
     calories: 370,
-    image: "/src/assets/images/recipe_garlic_butter_paneer_masala_1796805007192.jpg",
+    image: "src/assets/images/recipe_palak_paneer_tadka_1796806777142.jpg",
     summary:
       "Bright emerald spinach pureed with ginger and green chili, simmered with paneer cubes and topped with sizzling garlic ghee.",
     ingredients: [
@@ -794,7 +794,7 @@ const RECIPES = [
     cookTime: "15 min",
     servings: 4,
     calories: 320,
-    image: "/src/assets/images/recipe_crispy_samosa_chaat_1796805007491.jpg",
+    image: "src/assets/images/recipe_crispy_samosa_chaat_1796805007491.jpg",
     summary:
       "Tender chickpeas simmered in dark roasted cumin, black pepper, amchoor, and caramelized onion gravy topped with pickled onions.",
     ingredients: [
@@ -829,7 +829,7 @@ const RECIPES = [
     cookTime: "15 min",
     servings: 4,
     calories: 410,
-    image: "/src/assets/images/recipe_lahori_chicken_skewers_1796803532403.jpg",
+    image: "src/assets/images/recipe_lahori_chicken_skewers_1796803532403.jpg",
     summary:
       "Juicy spiced minced lamb or beef seekh logs seared in a cast-iron skillet with blistered peppers, onions, and cooling mint raita.",
     ingredients: [
@@ -864,7 +864,7 @@ const RECIPES = [
     cookTime: "60 min",
     servings: 6,
     calories: 545,
-    image: "/src/assets/images/recipe_hyderabadi_biryani_pot_1796805006941.jpg",
+    image: "src/assets/images/recipe_hyderabadi_biryani_pot_1796805006941.jpg",
     summary:
       "Delicate basmati rice cooked in fragrant whole-spice mutton bone broth with caramelized onions and saffron.",
     ingredients: [
@@ -899,7 +899,7 @@ const RECIPES = [
     cookTime: "10 min",
     servings: 2,
     calories: 510,
-    image: "/src/assets/images/recipe_hot_honey_halloumi_bowl_1796805450235.jpg",
+    image: "src/assets/images/recipe_hot_honey_halloumi_bowl_1796805450235.jpg",
     summary:
       "Golden pan-seared halloumi slices glazed in chili hot honey over warm jasmine rice, crisp cucumber, and avocado.",
     ingredients: [
@@ -933,7 +933,7 @@ const RECIPES = [
     cookTime: "10 min",
     servings: 3,
     calories: 260,
-    image: "/src/assets/images/recipe_black_dal_makhani_1796805450071.jpg",
+    image: "src/assets/images/recipe_black_dal_makhani_1796805450071.jpg",
     summary:
       "Fast-cooking split red lentils simmered with turmeric and finished with sizzling cumin, sliced garlic, and red chili ghee.",
     ingredients: [
@@ -968,7 +968,7 @@ const RECIPES = [
     cookTime: "10 min",
     servings: 3,
     calories: 310,
-    image: "/src/assets/images/recipe_lahori_chicken_skewers_1796803532403.jpg",
+    image: "src/assets/images/recipe_lahori_chicken_skewers_1796803532403.jpg",
     summary:
       "Savory seared ground chicken glazed with soy, fresh ginger, garlic, and scallions, scooped into crisp butter lettuce leaves.",
     ingredients: [
@@ -1003,7 +1003,7 @@ const RECIPES = [
     cookTime: "9 min",
     servings: 2,
     calories: 490,
-    image: "/src/assets/images/recipe_garlic_chili_noodles_1796803532054.jpg",
+    image: "src/assets/images/recipe_garlic_chili_noodles_1796803532054.jpg",
     summary:
       "Thick, bouncy udon noodles emulsified in melted butter, sweet-spicy gochujang, garlic, heavy cream, and toasted nori.",
     ingredients: [
@@ -1038,7 +1038,7 @@ const RECIPES = [
     cookTime: "8 min",
     servings: 2,
     calories: 360,
-    image: "/src/assets/images/recipe_chili_smash_paratha_1796803531928.jpg",
+    image: "src/assets/images/recipe_chili_smash_paratha_1796803531928.jpg",
     summary:
       "Soft-scrambled spiced Desi eggs with tomatoes, green chili, and cilantro piled onto buttery crisp toasted sourdough.",
     ingredients: [
@@ -1073,7 +1073,7 @@ const RECIPES = [
     cookTime: "6 min",
     servings: 3,
     calories: 255,
-    image: "/src/assets/images/recipe_garlic_butter_paneer_masala_1796805007192.jpg",
+    image: "src/assets/images/recipe_garlic_shrimp_skillet_1796806776827.jpg",
     summary:
       "Jumbo shrimp marinated in tandoori spices and seared hot in garlic butter, finished with bright lemon juice and cilantro.",
     ingredients: [
@@ -1107,7 +1107,7 @@ const RECIPES = [
     cookTime: "5 min",
     servings: 2,
     calories: 390,
-    image: "/src/assets/images/recipe_cranberry_feta_rigatoni_1796804160552.jpg",
+    image: "src/assets/images/recipe_naan_margherita_pizza_1796806777740.jpg",
     summary:
       "Warm blistered naan smeared with garlicky whipped feta, sweet roasted red peppers, za'atar, and pomegranate molasses.",
     ingredients: [
@@ -1140,7 +1140,7 @@ const RECIPES = [
     cookTime: "8 min",
     servings: 2,
     calories: 325,
-    image: "/src/assets/images/recipe_hot_honey_halloumi_bowl_1796805450235.jpg",
+    image: "src/assets/images/recipe_hot_honey_halloumi_bowl_1796805450235.jpg",
     summary:
       "Smashed chilled Persian cucumbers and pan-crisped tofu cubes tossed in black vinegar, soy, toasted sesame, and chili crisp.",
     ingredients: [
@@ -1173,7 +1173,7 @@ const RECIPES = [
     cookTime: "8 min",
     servings: 2,
     calories: 440,
-    image: "/src/assets/images/recipe_chili_smash_paratha_1796803531928.jpg",
+    image: "src/assets/images/recipe_naan_margherita_pizza_1796806777740.jpg",
     summary:
       "Crisp garlic naan crusts topped with crushed San Marzano tomatoes, fresh mozzarella pearls, basil, and chili flakes.",
     ingredients: [
@@ -1206,7 +1206,7 @@ const RECIPES = [
     cookTime: "15 min",
     servings: 4,
     calories: 420,
-    image: "/src/assets/images/recipe_karachi_bun_kebab_plate_1796804159824.jpg",
+    image: "src/assets/images/recipe_karachi_bun_kebab_plate_1796804159824.jpg",
     summary:
       "Golden herb-spiced mashed potato and pea patties fried crisp, tucked inside toasted buns with tangy cabbage slaw and mint mayo.",
     ingredients: [
@@ -1239,7 +1239,7 @@ const RECIPES = [
     cookTime: "8 min",
     servings: 2,
     calories: 450,
-    image: "/src/assets/images/recipe_chili_smash_paratha_1796803531928.jpg",
+    image: "src/assets/images/recipe_chili_smash_paratha_1796803531928.jpg",
     summary:
       "Buttered white bread grilled golden around spiced masala mashed potato, green chutney, sliced cucumber, tomato, and sharp cheddar.",
     ingredients: [
@@ -1272,7 +1272,7 @@ const RECIPES = [
     cookTime: "0 min",
     servings: 4,
     calories: 210,
-    image: "/src/assets/images/recipe_pani_puri_shots_1796805450800.jpg",
+    image: "src/assets/images/recipe_pani_puri_shots_1796805450800.jpg",
     summary:
       "Hollow crispy semolina shells stuffed with spiced potato-chickpea mash and dunked in chilled tangy mint-tamarind pani.",
     ingredients: [
@@ -1305,7 +1305,7 @@ const RECIPES = [
     cookTime: "15 min",
     servings: 4,
     calories: 510,
-    image: "/src/assets/images/recipe_chicken_tikka_kathi_roll_1796805451340.jpg",
+    image: "src/assets/images/recipe_chicken_tikka_kathi_roll_1796805451340.jpg",
     summary:
       "Charred spiced chicken tikka strips wrapped inside egg-griddled flaky parathas with crisp red onions, lime, and green chutney.",
     ingredients: [
@@ -1337,7 +1337,7 @@ const RECIPES = [
     cookTime: "35 min",
     servings: 4,
     calories: 390,
-    image: "/src/assets/images/recipe_loaded_tandoori_fries_1796805008538.jpg",
+    image: "src/assets/images/recipe_loaded_tandoori_fries_1796805008538.jpg",
     summary:
       "Boiled baby potatoes smashed crisp, roasted golden with Parmesan, and piled over sour cream with hot honey and pomegranate.",
     ingredients: [
@@ -1371,7 +1371,7 @@ const RECIPES = [
     cookTime: "12 min",
     servings: 3,
     calories: 430,
-    image: "/src/assets/images/recipe_karachi_bun_kebab_plate_1796804159824.jpg",
+    image: "src/assets/images/recipe_karachi_bun_kebab_plate_1796804159824.jpg",
     summary:
       "Crumbled paneer sautéed in butter with onions, tomatoes, pav bhaji masala, and green chili, served beside toasted dinner rolls.",
     ingredients: [
@@ -1404,7 +1404,7 @@ const RECIPES = [
     cookTime: "0 min",
     servings: 4,
     calories: 245,
-    image: "/src/assets/images/recipe_crispy_samosa_chaat_1796805007491.jpg",
+    image: "src/assets/images/recipe_crispy_samosa_chaat_1796805007491.jpg",
     summary:
       "Airy puffed rice and crushed papdi tossed with diced tomato, onion, crisp mango, fine sev, mint chutney, and tamarind glaze.",
     ingredients: [
@@ -1437,7 +1437,7 @@ const RECIPES = [
     cookTime: "15 min",
     servings: 4,
     calories: 470,
-    image: "/src/assets/images/recipe_chicken_tikka_kathi_roll_1796805451340.jpg",
+    image: "src/assets/images/recipe_chicken_tikka_kathi_roll_1796805451340.jpg",
     summary:
       "Fluffy steamed bao buns stuffed with crunchy spiced chicken tenders tossed in gochujang-tamarind glaze and pickled cucumbers.",
     ingredients: [
@@ -1469,7 +1469,7 @@ const RECIPES = [
     cookTime: "7 min",
     servings: 2,
     calories: 380,
-    image: "/src/assets/images/recipe_garlic_chili_noodles_1796803532054.jpg",
+    image: "src/assets/images/recipe_garlic_chili_noodles_1796803532054.jpg",
     summary:
       "Chewy rolled rice paper cylinders pan-seared crisp and glazed in sweet-spicy gochujang, chili crisp, and melted mozzarella.",
     ingredients: [
@@ -1503,7 +1503,7 @@ const RECIPES = [
     cookTime: "25 min",
     servings: 4,
     calories: 310,
-    image: "/src/assets/images/recipe_hot_honey_halloumi_bowl_1796805450235.jpg",
+    image: "src/assets/images/recipe_aloo_gobhi_skillet_1796806776592.jpg",
     summary:
       "Cumin-roasted baby carrots caramelized in hot honey and plated over lemon-whipped ricotta with toasted pistachios.",
     ingredients: [
@@ -1536,7 +1536,7 @@ const RECIPES = [
     cookTime: "35 min",
     servings: 4,
     calories: 340,
-    image: "/src/assets/images/recipe_black_dal_makhani_1796805450071.jpg",
+    image: "src/assets/images/recipe_miso_mushroom_congee_1796806778562.jpg",
     summary:
       "Velvety jasmine rice porridge enriched with white miso and topped with crispy brown-butter shiitake mushrooms and soft-boiled eggs.",
     ingredients: [
@@ -1570,7 +1570,7 @@ const RECIPES = [
     cookTime: "10 min",
     servings: 3,
     calories: 440,
-    image: "/src/assets/images/recipe_chili_smash_paratha_1796803531928.jpg",
+    image: "src/assets/images/recipe_chili_smash_paratha_1796803531928.jpg",
     summary:
       "Spiced ground beef pressed ultra-thin onto flour tortillas, seared crisp in a hot skillet with melted cheddar, onions, and mint chutney.",
     ingredients: [
@@ -1603,7 +1603,7 @@ const RECIPES = [
     cookTime: "22 min",
     servings: 3,
     calories: 450,
-    image: "/src/assets/images/recipe_cranberry_feta_rigatoni_1796804160552.jpg",
+    image: "src/assets/images/recipe_cranberry_feta_rigatoni_1796804160552.jpg",
     summary:
       "Frozen potstickers baked directly in a rich coconut red curry and cherry tomato broth until silky underneath and golden on top.",
     ingredients: [
@@ -1637,7 +1637,7 @@ const RECIPES = [
     cookTime: "0 min",
     servings: 2,
     calories: 115,
-    image: "/src/assets/images/recipe_saffron_mango_lassi_1796803533399.jpg",
+    image: "src/assets/images/recipe_cranberry_winter_spritz_1796806778449.jpg",
     summary:
       "Sparkling zero-proof winter spritz poured over a frozen rosemary-and-cranberry ice dome with spiced pear syrup and ginger beer.",
     ingredients: [
@@ -1670,7 +1670,7 @@ const RECIPES = [
     cookTime: "40 min",
     servings: 8,
     calories: 365,
-    image: "/src/assets/images/recipe_gulab_jamun_pistachio_tart_1796805009422.jpg",
+    image: "src/assets/images/recipe_gulab_jamun_pistachio_tart_1796805009422.jpg",
     summary:
       "Tender brioche braided around tart cranberry-orange jam, browned butter, and cardamom, glazed warm from the oven.",
     ingredients: [
@@ -1706,7 +1706,7 @@ const RECIPES = [
     cookTime: "15 min",
     servings: 6,
     calories: 240,
-    image: "/src/assets/images/recipe_pistachio_kunafa_tiramisu_1796804161500.jpg",
+    image: "src/assets/images/recipe_pistachio_kunafa_tiramisu_1796804161500.jpg",
     summary:
       "No-churn caramelized condensed-milk kulfi scented with cardamom, saffron, rosewater, and toasted salted pistachios.",
     ingredients: [
@@ -1739,7 +1739,7 @@ const RECIPES = [
     cookTime: "6 min",
     servings: 2,
     calories: 320,
-    image: "/src/assets/images/recipe_cardamom_dark_hot_chocolate_1796805451824.jpg",
+    image: "src/assets/images/recipe_cardamom_dark_hot_chocolate_1796805451824.jpg",
     summary:
       "Rich 70% dark chocolate melted into whole milk with crushed cardamom and cinnamon, crowned with toasted marshmallow cream.",
     ingredients: [

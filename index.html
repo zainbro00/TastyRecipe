@@ -683,20 +683,35 @@
         position: absolute;
         inset: 0;
         display: none;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        gap: 8px;
-        padding: 20px;
-        text-align: center;
-        background: linear-gradient(135deg, #f3efe7 0%, #e7dfd1 100%);
-        color: var(--ink-secondary);
-        font-family: var(--font-display);
-        font-size: 1rem;
+        padding: 0;
+        overflow: hidden;
+        background-color: #f6e7d8;
       }
 
       .img-fallback.active {
-        display: flex;
+        display: block;
+      }
+
+      .img-fallback svg {
+        width: 100%;
+        height: 100%;
+        display: block;
+      }
+
+      .img-fallback-caption {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        padding: 24px 14px 10px;
+        background: linear-gradient(to top, rgba(28, 25, 23, 0.76) 0%, rgba(28, 25, 23, 0.34) 55%, transparent 100%);
+        color: #faf8f4;
+        font-family: var(--font-display);
+        font-size: 0.925rem;
+        font-weight: 600;
+        line-height: 1.25;
+        text-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+        pointer-events: none;
       }
 
       .plate-art {
@@ -1910,23 +1925,174 @@
         dom.jsonLdScript.textContent = JSON.stringify(schema, null, 2);
       }
 
-      function getCategoryMotifSvg(category) {
-        if (category === "Drinks & Desserts") {
-          return `<svg width="56" height="56" viewBox="0 0 64 64" fill="none" stroke="#B84314" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="32" cy="32" r="28" stroke="#D8CFC0" stroke-width="1.2"/><path d="M22 26h20l-3 15a7 7 0 0 1-14 0l-3-15Z"/><path d="M26 26c0-4 2.5-7 6-7s6 3 6 7"/><path d="M24 47h16"/></svg>`;
+      function detectDishArchetype(recipe) {
+        const key = `${recipe.slug || ""} ${recipe.title || ""}`.toLowerCase();
+        if (/(lassi|spritz)/.test(key)) return "cold-drink";
+        if (/(chai|latte|hot-chocolate|chocolate)/.test(key)) return "hot-drink";
+        if (/(tiramisu|kunafa|gulab|kulfi|babka|cheesecake|tart)/.test(key)) return "dessert";
+        if (/(noodle|udon|tteokbokki|dumpling)/.test(key)) return "noodles";
+        if (/(biryani|pulao|halloumi|congee)/.test(key)) return "rice-bowl";
+        if (/(puri|chaat|bhel|fries|smashed-potato)/.test(key)) return "chaat-fries";
+        if (/(kebab|tikki|toastie|roll|bao|pav)/.test(key)) return "handheld";
+        if (/(paratha|flatbread|margherita|bhurji|taco|quesadilla|feta|rigatoni)/.test(key)) return "flatbread-bake";
+        if (/(dal|masoor)/.test(key)) return "dal";
+        return "curry";
+      }
+
+      function getDishIllustrationSvg(recipe) {
+        const type = detectDishArchetype(recipe);
+        const uid = String(recipe.id || Math.floor(Math.random() * 10000));
+        const bgId = `bgGrad-${uid}`;
+        const dishId = `dishGrad-${uid}`;
+
+        const themes = {
+          curry: { c1: "#FCE5D2", c2: "#EFC19E", d1: "#C84B1D", d2: "#8E280B", rim: "#B45309", accent: "#EAB308" },
+          dal: { c1: "#F9E7D2", c2: "#E7BE95", d1: "#5C3A21", d2: "#3B2313", rim: "#A16207", accent: "#FACC15" },
+          "rice-bowl": { c1: "#FEF0D2", c2: "#F2CF91", d1: "#F59E0B", d2: "#D97706", rim: "#B45309", accent: "#16A34A" },
+          noodles: { c1: "#FDE2D8", c2: "#F2B6A0", d1: "#EA580C", d2: "#B91C1C", rim: "#292524", accent: "#FDE047" },
+          "flatbread-bake": { c1: "#FDF0D5", c2: "#F0CE8B", d1: "#E5A93C", d2: "#B45309", rim: "#D97706", accent: "#DC2626" },
+          handheld: { c1: "#FCE4D6", c2: "#EEBFA3", d1: "#D97706", d2: "#92400E", rim: "#78350F", accent: "#16A34A" },
+          "chaat-fries": { c1: "#FEF1D0", c2: "#F4C983", d1: "#F59E0B", d2: "#B45309", rim: "#9A3412", accent: "#15803D" },
+          "cold-drink": { c1: "#FEF3C7", c2: "#F8C87A", d1: "#F59E0B", d2: "#EA580C", rim: "#FFFFFF", accent: "#BE123C" },
+          "hot-drink": { c1: "#F5E6DC", c2: "#DDBEA9", d1: "#78350F", d2: "#451A03", rim: "#3F3D3B", accent: "#D97706" },
+          dessert: { c1: "#FBE7EA", c2: "#E8C3C8", d1: "#7C2D12", d2: "#451A03", rim: "#FFFFFF", accent: "#65A30D" }
+        };
+        const t = themes[type] || themes.curry;
+
+        let art = "";
+        if (type === "curry" || type === "dal") {
+          art = `
+            <ellipse cx="200" cy="176" rx="112" ry="72" fill="rgba(28,25,23,0.12)" />
+            <path d="M90 156 Q72 152 72 162 Q72 172 90 168" fill="none" stroke="${t.rim}" stroke-width="7" stroke-linecap="round"/>
+            <path d="M310 156 Q328 152 328 162 Q328 172 310 168" fill="none" stroke="${t.rim}" stroke-width="7" stroke-linecap="round"/>
+            <ellipse cx="200" cy="162" rx="110" ry="68" fill="#292524" stroke="${t.rim}" stroke-width="5"/>
+            <ellipse cx="200" cy="160" rx="98" ry="57" fill="url(#${dishId})"/>
+            <path d="M150 154 Q185 130 225 148 T252 166 Q210 185 162 170 Z" fill="none" stroke="#FFFBEB" stroke-width="4.5" stroke-linecap="round" opacity="0.88"/>
+            <circle cx="172" cy="152" r="14" fill="#B45309"/>
+            <circle cx="222" cy="146" r="13" fill="#9A3412"/>
+            <circle cx="200" cy="172" r="15" fill="#C2410C"/>
+            <circle cx="240" cy="166" r="11" fill="#B45309"/>
+            <ellipse cx="198" cy="155" rx="18" ry="10" fill="${t.accent}" opacity="0.85"/>
+            <path d="M185 140 C192 132, 204 134, 200 144 C194 146, 187 144, 185 140 Z" fill="#16A34A"/>
+            <path d="M210 160 C218 154, 228 158, 222 166 C215 167, 210 164, 210 160 Z" fill="#15803D"/>
+            <path d="M168 95 Q160 80 170 68 M200 88 Q192 72 202 58 M232 95 Q224 80 234 68" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" opacity="0.68"/>
+            <ellipse cx="322" cy="212" rx="22" ry="12" transform="rotate(-18 322 212)" fill="#FACC15" stroke="#FEF08A" stroke-width="2"/>
+          `;
+        } else if (type === "rice-bowl") {
+          art = `
+            <ellipse cx="200" cy="175" rx="108" ry="68" fill="rgba(28,25,23,0.12)" />
+            <ellipse cx="200" cy="160" rx="106" ry="66" fill="#FAF8F4" stroke="#D6CFC2" stroke-width="4"/>
+            <ellipse cx="200" cy="156" rx="92" ry="54" fill="#FFFDF7"/>
+            <ellipse cx="200" cy="154" rx="84" ry="48" fill="url(#${dishId})" opacity="0.92"/>
+            <ellipse cx="165" cy="146" rx="22" ry="13" fill="#FDE68A" stroke="#D97706" stroke-width="2"/>
+            <ellipse cx="232" cy="144" rx="20" ry="12" fill="#84CC16"/>
+            <ellipse cx="202" cy="168" rx="24" ry="13" fill="#F59E0B"/>
+            <circle cx="182" cy="134" r="3" fill="#1C1917"/>
+            <circle cx="215" cy="136" r="3" fill="#1C1917"/>
+            <circle cx="248" cy="158" r="3" fill="#B91C1C"/>
+            <path d="M190 128 Q202 120 212 130" fill="none" stroke="#15803D" stroke-width="4" stroke-linecap="round"/>
+            <path d="M168 172 Q178 164 190 172" fill="none" stroke="#15803D" stroke-width="4" stroke-linecap="round"/>
+          `;
+        } else if (type === "noodles") {
+          art = `
+            <ellipse cx="200" cy="176" rx="104" ry="64" fill="rgba(28,25,23,0.14)" />
+            <ellipse cx="200" cy="160" rx="102" ry="62" fill="#1C1917" stroke="#44403C" stroke-width="4"/>
+            <ellipse cx="200" cy="158" rx="90" ry="52" fill="url(#${dishId})"/>
+            <path d="M135 152 Q165 130 198 152 T262 150" fill="none" stroke="#FDE047" stroke-width="7" stroke-linecap="round"/>
+            <path d="M140 166 Q175 144 205 166 T258 164" fill="none" stroke="#FACC15" stroke-width="7" stroke-linecap="round"/>
+            <path d="M150 178 Q185 158 218 178 T252 174" fill="none" stroke="#FEF08A" stroke-width="6" stroke-linecap="round"/>
+            <circle cx="176" cy="142" r="5" fill="#16A34A"/>
+            <circle cx="222" cy="144" r="5" fill="#16A34A"/>
+            <circle cx="195" cy="160" r="4" fill="#DC2626"/>
+            <circle cx="235" cy="164" r="4" fill="#DC2626"/>
+            <ellipse cx="255" cy="136" rx="16" ry="12" fill="#FFFBEB"/>
+            <circle cx="255" cy="136" r="7" fill="#F59E0B"/>
+            <line x1="255" y1="78" x2="342" y2="122" stroke="#92400E" stroke-width="5" stroke-linecap="round"/>
+            <line x1="264" y1="68" x2="348" y2="108" stroke="#B45309" stroke-width="5" stroke-linecap="round"/>
+          `;
+        } else if (type === "flatbread-bake") {
+          art = `
+            <ellipse cx="200" cy="166" rx="116" ry="74" fill="rgba(28,25,23,0.12)" />
+            <ellipse cx="200" cy="156" rx="114" ry="72" fill="#FFFDF9" stroke="#E5DEC9" stroke-width="3"/>
+            <ellipse cx="200" cy="154" rx="94" ry="58" fill="url(#${dishId})"/>
+            <circle cx="164" cy="138" r="14" fill="#DC2626" opacity="0.88"/>
+            <circle cx="232" cy="142" r="15" fill="#DC2626" opacity="0.88"/>
+            <circle cx="196" cy="176" r="13" fill="#DC2626" opacity="0.88"/>
+            <circle cx="200" cy="152" r="22" fill="#FFFBEB"/>
+            <circle cx="200" cy="152" r="11" fill="#F59E0B"/>
+            <ellipse cx="174" cy="162" rx="10" ry="5" transform="rotate(-25 174 162)" fill="#16A34A"/>
+            <ellipse cx="228" cy="166" rx="10" ry="5" transform="rotate(20 228 166)" fill="#15803D"/>
+            <circle cx="152" cy="154" r="3" fill="#7C2D12"/>
+            <circle cx="242" cy="132" r="3" fill="#7C2D12"/>
+          `;
+        } else if (type === "handheld" || type === "chaat-fries") {
+          art = `
+            <ellipse cx="200" cy="172" rx="116" ry="66" fill="rgba(28,25,23,0.12)" />
+            <ellipse cx="200" cy="160" rx="114" ry="64" fill="#FAF8F4" stroke="#D6CFC2" stroke-width="3"/>
+            <path d="M126 160 C126 116, 200 106, 200 150 C200 176, 126 176, 126 160 Z" fill="url(#${dishId})"/>
+            <path d="M122 158 Q163 142 204 158" fill="none" stroke="#16A34A" stroke-width="7" stroke-linecap="round"/>
+            <path d="M128 166 Q163 156 198 166" fill="none" stroke="#7C2D12" stroke-width="8" stroke-linecap="round"/>
+            <ellipse cx="258" cy="162" rx="34" ry="22" fill="#16A34A" opacity="0.22" stroke="#15803D" stroke-width="2"/>
+            <circle cx="248" cy="154" r="5" fill="#DC2626"/>
+            <circle cx="266" cy="162" r="4" fill="#FACC15"/>
+            <circle cx="254" cy="168" r="4" fill="#DC2626"/>
+            <rect x="218" y="122" width="12" height="36" rx="4" transform="rotate(-12 218 122)" fill="#FBBF24"/>
+            <rect x="234" y="118" width="12" height="38" rx="4" transform="rotate(8 234 118)" fill="#F59E0B"/>
+            <rect x="250" y="124" width="12" height="34" rx="4" transform="rotate(20 250 124)" fill="#FCD34D"/>
+          `;
+        } else if (type === "cold-drink" || type === "hot-drink") {
+          art = `
+            <ellipse cx="200" cy="218" rx="74" ry="18" fill="rgba(28,25,23,0.14)" />
+            <path d="M148 92 L252 92 L238 206 C236 216 164 216 162 206 Z" fill="#FFFFFF" stroke="${t.rim}" stroke-width="4" opacity="0.95"/>
+            <path d="M156 112 L244 112 L232 200 C230 206 170 206 168 200 Z" fill="url(#${dishId})"/>
+            <ellipse cx="200" cy="108" rx="46" ry="14" fill="#FFFBEB"/>
+            <circle cx="192" cy="106" r="5" fill="#65A30D"/>
+            <circle cx="208" cy="108" r="4" fill="#65A30D"/>
+            <circle cx="200" cy="100" r="4" fill="${t.accent}"/>
+            <rect x="220" y="66" width="8" height="58" rx="4" transform="rotate(18 220 66)" fill="#B45309"/>
+            <path d="M174 74 Q168 58 178 46 M200 68 Q194 52 204 40" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" opacity="0.65"/>
+          `;
+        } else {
+          art = `
+            <ellipse cx="200" cy="176" rx="108" ry="62" fill="rgba(28,25,23,0.12)" />
+            <ellipse cx="200" cy="166" rx="106" ry="60" fill="#FFFFFF" stroke="#E5DEC9" stroke-width="3"/>
+            <rect x="136" y="114" width="128" height="64" rx="14" fill="#FDE68A" stroke="#D97706" stroke-width="2"/>
+            <rect x="136" y="114" width="128" height="24" rx="10" fill="url(#${dishId})"/>
+            <circle cx="172" cy="126" r="6" fill="#65A30D"/>
+            <circle cx="202" cy="122" r="7" fill="#EC4899"/>
+            <circle cx="228" cy="128" r="6" fill="#65A30D"/>
+            <path d="M148 152 Q174 142 200 152 T252 152" fill="none" stroke="#78350F" stroke-width="5" stroke-linecap="round"/>
+          `;
         }
-        if (category === "Quick 15-Min") {
-          return `<svg width="56" height="56" viewBox="0 0 64 64" fill="none" stroke="#B84314" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="32" cy="32" r="28" stroke="#D8CFC0" stroke-width="1.2"/><path d="M18 33h24a10 10 0 0 1-10 10h-4a10 10 0 0 1-10-10Z"/><path d="M42 35h7"/><path d="M26 25c0-2 1.5-3 1.5-5"/><path d="M33 24c0-2 1.5-3 1.5-5"/></svg>`;
-        }
-        if (category === "Street Food") {
-          return `<svg width="56" height="56" viewBox="0 0 64 64" fill="none" stroke="#B84314" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="32" cy="32" r="28" stroke="#D8CFC0" stroke-width="1.2"/><ellipse cx="32" cy="38" rx="15" ry="6"/><path d="M21 35c2-6 6-10 11-10s9 4 11 10"/><path d="M27 29l4 4 6-5"/></svg>`;
-        }
-        if (category === "Desi Classics") {
-          return `<svg width="56" height="56" viewBox="0 0 64 64" fill="none" stroke="#B84314" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="32" cy="32" r="28" stroke="#D8CFC0" stroke-width="1.2"/><path d="M19 32h26c0 9-5.8 14-13 14s-13-5-13-14Z"/><path d="M16 32h3M45 32h3"/><path d="M27 24c0-2 1.5-3.5 1.5-5.5"/><path d="M34 24c0-2 1.5-3.5 1.5-5.5"/></svg>`;
-        }
-        return `<svg width="56" height="56" viewBox="0 0 64 64" fill="none" stroke="#B84314" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="32" cy="32" r="28" stroke="#D8CFC0" stroke-width="1.2"/><path d="M20 38h24"/><path d="M22 38a10 10 0 0 1 20 0"/><circle cx="32" cy="25" r="2.2"/></svg>`;
+
+        return `
+          <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <defs>
+              <linearGradient id="${bgId}" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="${t.c1}"/>
+                <stop offset="100%" stop-color="${t.c2}"/>
+              </linearGradient>
+              <linearGradient id="${dishId}" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="${t.d1}"/>
+                <stop offset="100%" stop-color="${t.d2}"/>
+              </linearGradient>
+            </defs>
+            <rect width="400" height="300" fill="url(#${bgId})"/>
+            <circle cx="340" cy="48" r="70" fill="#FFFFFF" opacity="0.18"/>
+            <circle cx="48" cy="252" r="64" fill="#FFFFFF" opacity="0.14"/>
+            ${art}
+          </svg>
+        `;
       }
 
       function renderDishVisual(recipe, isLazy = true) {
+        const fallbackGraphic = `
+          <div class="img-fallback">
+            ${getDishIllustrationSvg(recipe)}
+            <div class="img-fallback-caption">${escapeHtml(recipe.title)}</div>
+          </div>
+        `;
+
         if (recipe.image && recipe.image.trim()) {
           return `
             <img
@@ -1936,17 +2102,14 @@
               referrerpolicy="no-referrer"
               onerror="this.style.display='none'; this.nextElementSibling.classList.add('active');"
             />
-            <div class="img-fallback">
-              <span>${escapeHtml(recipe.title)}</span>
-            </div>
+            ${fallbackGraphic}
           `;
         }
-        const totalMin = getRecipePrepMinutes(recipe) + getRecipeCookMinutes(recipe);
+
         return `
-          <div class="plate-art">
-            ${getCategoryMotifSvg(recipe.category)}
-            <span class="plate-art-title">${escapeHtml(recipe.title)}</span>
-            <span class="plate-art-meta">${escapeHtml(recipe.category)} &middot; ${totalMin} min</span>
+          <div class="img-fallback active">
+            ${getDishIllustrationSvg(recipe)}
+            <div class="img-fallback-caption">${escapeHtml(recipe.title)}</div>
           </div>
         `;
       }
@@ -1955,11 +2118,13 @@
         const prepMins = getRecipePrepMinutes(recipe);
         const cookMins = getRecipeCookMinutes(recipe);
         const totalMinutes = prepMins + cookMins;
-        const origin = window.location.origin || "";
-        const rawImage = recipe.image && recipe.image.trim() ? recipe.image.trim() : "/src/assets/images/hero_butter_chicken_karahi_1796803532073.jpg";
+        const baseHref = window.location.href.split("#")[0].replace(/\/[^/]*$/, "/");
+        const rawImage = recipe.image && recipe.image.trim()
+          ? recipe.image.trim()
+          : "src/assets/images/hero_butter_chicken_karahi_1796803532073.jpg";
         const imageUrl = rawImage.startsWith("http")
           ? rawImage
-          : origin + (rawImage.startsWith("/") ? rawImage : "/" + rawImage);
+          : baseHref + rawImage.replace(/^\//, "");
         const summary = getRecipeSummary(recipe);
 
         const schema = {
@@ -2041,15 +2206,7 @@
 
         dom.heroCard.innerHTML = `
           <div class="hero-media">
-            <img
-              src="${escapeHtml(featured.image)}"
-              alt="${escapeHtml(featured.title)}"
-              referrerpolicy="no-referrer"
-              onerror="this.style.display='none'; this.nextElementSibling.classList.add('active');"
-            />
-            <div class="img-fallback">
-              <span>${escapeHtml(featured.title)}</span>
-            </div>
+            ${renderDishVisual(featured, false)}
           </div>
           <div class="hero-content">
             <span class="kicker-line">Trending Now &middot; ${escapeHtml(featured.category)}</span>
