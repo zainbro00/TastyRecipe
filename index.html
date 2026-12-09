@@ -8,19 +8,23 @@
       name="description"
       content="Fast, kitchen-tested recipes spanning Desi classics, 15-minute weeknight noodles, street food favorites, and spiced drinks with interactive serving scaling."
     />
+    <link rel="canonical" id="canonical-link" href="" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Saffron & Hearth" />
+    <meta property="og:url" id="og-url-meta" content="" />
     <meta property="og:title" content="Saffron & Hearth – Modern Desi & Global Kitchen Recipes" />
     <meta
       property="og:description"
       content="Fast, kitchen-tested recipes spanning Desi classics, 15-minute weeknight noodles, street food favorites, and spiced drinks with interactive serving scaling."
     />
+    <meta property="og:image" content="https://zainbro00.github.io/TastyRecipe/src/assets/images/hero_butter_chicken_karahi_1796803532073.jpg" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Saffron & Hearth – Modern Desi & Global Kitchen Recipes" />
     <meta
       name="twitter:description"
       content="Fast, kitchen-tested recipes spanning Desi classics, 15-minute weeknight noodles, street food favorites, and spiced drinks with interactive serving scaling."
     />
+    <meta name="twitter:image" content="https://zainbro00.github.io/TastyRecipe/src/assets/images/hero_butter_chicken_karahi_1796803532073.jpg" />
 
     <!-- Editorial Typography: Fraunces (Display Serif) + Plus Jakarta Sans (Body & UI) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -831,6 +835,7 @@
         font-weight: 600;
         color: var(--accent-terracotta);
         white-space: nowrap;
+        text-decoration: none;
       }
 
       /* Empty State */
@@ -1700,6 +1705,7 @@
               <li><button type="button" class="footer-link-btn" data-jump-category="Desi Classics">Desi Classics</button></li>
               <li><button type="button" class="footer-link-btn" data-jump-category="Street Food">Street Food</button></li>
               <li><button type="button" class="footer-link-btn" data-jump-category="Drinks & Desserts">Drinks &amp; Desserts</button></li>
+              <li><a href="recipes/index.html" class="footer-link-btn">All 50 Recipe Guides (A–Z)</a></li>
             </ul>
           </div>
 
@@ -1987,11 +1993,23 @@
        * GOOGLE RECIPE JSON-LD INJECTION
        * ===================================================================
        */
+      function syncCanonicalTags(pathOverride) {
+        const canonicalEl = document.getElementById("canonical-link");
+        const ogUrlEl = document.getElementById("og-url-meta");
+        const targetUrl = pathOverride
+          ? new URL(pathOverride, document.baseURI).href
+          : window.location.origin + window.location.pathname;
+        if (canonicalEl) canonicalEl.setAttribute("href", targetUrl);
+        if (ogUrlEl) ogUrlEl.setAttribute("content", targetUrl);
+      }
+
       function injectWebsiteSchema() {
+        syncCanonicalTags();
         const schema = {
           "@context": "https://schema.org",
           "@type": "WebSite",
           name: "Saffron & Hearth",
+          url: window.location.origin + window.location.pathname,
           description:
             "Fast, kitchen-tested recipes spanning Desi classics, 15-minute weeknight noodles, street food favorites, and spiced drinks."
         };
@@ -2389,7 +2407,7 @@
                   <p class="card-desc">${escapeHtml(getRecipeSummary(recipe))}</p>
                   <div class="card-footer-meta">
                     <span>${totalMin} min &middot; ${getRecipeServings(recipe)} servings &middot; ${recipe.calories} kcal</span>
-                    <span class="card-open-cue">Cook Guide &rarr;</span>
+                    <a href="recipes/${escapeHtml(recipe.slug)}.html" class="card-open-cue" data-open-recipe="${escapeHtml(recipe.slug)}">Cook Guide &rarr;</a>
                   </div>
                 </div>
               </article>
@@ -2912,6 +2930,10 @@
       document.addEventListener("click", (e) => {
         const trigger = e.target.closest("[data-open-recipe]");
         if (trigger) {
+          if (trigger.tagName === "A") {
+            if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+            e.preventDefault();
+          }
           const slug = trigger.dataset.openRecipe;
           const scrollToSteps = trigger.dataset.scrollSteps === "true";
           openRecipe(slug, { updateHash: true, scrollToSteps });
@@ -3044,6 +3066,7 @@
 
       // Initialize app on load
       renderFeed();
+      injectWebsiteSchema();
       handleHashRoute();
     </script>
   </body>

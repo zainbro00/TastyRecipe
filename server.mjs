@@ -16,7 +16,9 @@ const MIME_TYPES = {
   '.png': 'image/png',
   '.webp': 'image/webp',
   '.svg': 'image/svg+xml',
-  '.ico': 'image/x-icon'
+  '.ico': 'image/x-icon',
+  '.xml': 'application/xml; charset=utf-8',
+  '.txt': 'text/plain; charset=utf-8'
 };
 
 const server = http.createServer((req, res) => {
@@ -25,15 +27,21 @@ const server = http.createServer((req, res) => {
 
   if (relPath === '/' || relPath === '') {
     relPath = '/index.html';
+  } else if (relPath.endsWith('/')) {
+    relPath = `${relPath}index.html`;
   }
 
   const safePath = path.normalize(relPath).replace(/^(\.\.[/\\])+/, '');
-  const fullPath = path.join(__dirname, safePath);
+  let fullPath = path.join(__dirname, safePath);
 
   if (!fullPath.startsWith(__dirname)) {
     res.writeHead(403, { 'Content-Type': 'text/plain' });
     res.end('Forbidden');
     return;
+  }
+
+  if (fs.existsSync(fullPath) && fs.statSync(fullPath).isDirectory()) {
+    fullPath = path.join(fullPath, 'index.html');
   }
 
   fs.stat(fullPath, (err, stats) => {
